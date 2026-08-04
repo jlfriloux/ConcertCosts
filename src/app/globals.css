@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: night --default, dark, synthwave, luxury, forest, aqua, business, light;
+}
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-primary) 40%, transparent);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn {
+    transition: transform 150ms ease;
+  }
+}
+
+@layer components {
+  .page-shell {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .page-bg {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    background:
+      radial-gradient(ellipse 80% 50% at 10% -10%, color-mix(in oklab, var(--color-primary) 22%, transparent), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 0%, color-mix(in oklab, var(--color-secondary) 16%, transparent), transparent),
+      radial-gradient(ellipse 50% 30% at 50% 100%, color-mix(in oklab, var(--color-accent) 12%, transparent), transparent);
+  }
+
+  .page-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .page-container {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .section-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .section-stack {
+      gap: 2rem;
+    }
+  }
+
+  .surface-card {
+    border-radius: var(--radius-box, 1rem);
+    border: 1px solid color-mix(in oklab, var(--color-base-300) 60%, transparent);
+    background: color-mix(in oklab, var(--color-base-100) 90%, transparent);
+    box-shadow: 0 4px 16px color-mix(in oklab, black 12%, transparent);
+    backdrop-filter: blur(6px);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .surface-card-interactive {
+    border-radius: var(--radius-box, 1rem);
+    border: 1px solid color-mix(in oklab, var(--color-base-300) 60%, transparent);
+    background: color-mix(in oklab, var(--color-base-100) 90%, transparent);
+    box-shadow: 0 4px 16px color-mix(in oklab, black 12%, transparent);
+    backdrop-filter: blur(6px);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .surface-card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px color-mix(in oklab, black 18%, transparent);
+  }
+
+  .field-input {
+    height: 2.75rem;
+    width: 100%;
+  }
+
+  .field-textarea {
+    width: 100%;
+    min-height: 6rem;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 640px) {
+    .page-title {
+      font-size: 1.875rem;
+    }
+  }
+
+  .section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .helper-text {
+    font-size: 0.875rem;
+    opacity: 0.7;
+  }
+
+  .tap-target {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -12px) scale(1.05);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@layer utilities {
+  .animate-blob {
+    animation: blob-drift 14s ease-in-out infinite;
+  }
+
+  .animate-blob-delayed {
+    animation: blob-drift 18s ease-in-out infinite;
+    animation-delay: -6s;
+  }
+
+  .animate-soft-pulse {
+    animation: soft-pulse 3.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-blob,
+    .animate-blob-delayed,
+    .animate-soft-pulse {
+      animation: none;
+    }
+
+    .btn {
+      transition: none;
+    }
+
+    .surface-card-interactive:hover {
+      transform: none;
+    }
+  }
+}
